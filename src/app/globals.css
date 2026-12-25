@@ -57,8 +57,8 @@ body {
 @media print {
   @page { size: A4 portrait; margin: 10mm; }
   .no-print { display: none !important; }
-  body, body > div, main, main > div, .print\:col-span-12, .print\:p-0, .print-container, .print-page {
-    display: block !important;
+  html, body, .paper-only, .print-container, .print-page {
+    height: auto !important;
     position: static !important;
     width: 100% !important;
     max-width: none !important;
@@ -71,13 +71,16 @@ body {
     border: none !important;
     box-shadow: none !important;
   }
-  .print-page + .print-page { break-before: page; }
+  .print-page:not(:last-child) {
+    page-break-after: always;
+    break-after: page;
+  }
 }
 
 /* Safari can reserve additional margins for print headers and footers.
    Scale row heights and typography with the actual printable width. */
 @media print {
-  .print-page {
+  .print-container {
     container-type: inline-size;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -87,9 +90,13 @@ body {
   .print-page th, .print-page td { padding: min(.3mm, .15cqw) min(1mm, .5cqw); }
   .print-page th { height: min(6mm, 3cqw); }
   .questions { font-size: min(10pt, 1.84cqw); }
-  .answers { font-size: min(1em, 1.78cqw); }
+  .answers { font-size: min(1em, 1.72cqw); }
 }
-.questions tbody tr { height: min(var(--row-height), var(--relative-height)); }
+/* Use the same writing space even on a partially filled sheet. */
+.questions tbody tr { height: 9.4mm; }
+@media print {
+  .questions tbody tr { height: min(9.4mm, 4.95cqw); }
+}
 
 /* Keep the print layout measurable for automatic answer sizing. */
 @media screen {
