@@ -95,3 +95,99 @@ body {
 @media screen {
   .paper-only { position: fixed; inset: 0 auto auto 0; width: 210mm; height: 0; overflow: hidden; visibility: hidden; }
 }
+
+@media screen {
+  .word-app {
+    --accent: #0066cc;
+    --line: #e5e5ea;
+    --muted: #62626a;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+  }
+  .word-app header {
+    background: rgb(255 255 255 / 82%);
+    border-color: var(--line);
+    box-shadow: none;
+    backdrop-filter: blur(18px);
+    padding-block: 11px;
+  }
+  .word-app h1, .word-app h2 { color: #1d1d1f; letter-spacing: -.035em; }
+  .word-app h1 { font-size: clamp(13px, 3.7vw, 18px); }
+  .word-app header span { color: var(--muted); background: transparent; }
+  .word-app header button {
+    border-radius: 24px;
+    background: #edf4ff;
+    color: #005bbc;
+    font-weight: 600;
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  .word-app main > div, .word-app dialog {
+    border-radius: 22px;
+    border: 1px solid #e8e8ed;
+    box-shadow: 0 5px 24px rgb(23 28 38 / 5%);
+  }
+  .word-app main > div { padding: clamp(18px, 4vw, 30px); }
+  .word-app h2 { font-size: 21px; border-color: var(--line); padding-bottom: 16px; }
+  .word-app h2 svg { color: var(--accent); }
+  .word-app :is(label, [role=group] > p:first-child) {
+    color: #303035;
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  .word-app :is(.text-slate-400,.text-slate-500) { color: var(--muted); }
+  .word-app :is(input,select,button) {
+    min-height: 44px;
+    border-radius: 12px;
+    transition: box-shadow .18s;
+  }
+  .word-app :is(input,select) {
+    background-color: #fafafc;
+    border: 1px solid #d7d7dd;
+    color: #1d1d1f;
+    font-size: 16px;
+    font-weight: 400;
+    height: 48px;
+  }
+  .word-app :is(input,select):focus, .word-app button:focus-visible {
+    outline: 3px solid #98caff;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  .word-app button:enabled { cursor: pointer; }
+  .word-app [role=group] > div {
+    background: #efeff3;
+    border-radius: 14px;
+    padding: 4px;
+    gap: 3px;
+  }
+  .word-app button[aria-pressed] { border: none; border-radius: 10px; font-weight: 600; }
+  .word-app button[aria-pressed=false] { background: transparent; color: #343439; }
+  .word-app button[aria-pressed=true], .word-app button[type=submit]:enabled {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 2px 5px #005bbc24;
+  }
+  .word-app [role=group] > p:last-child { margin-top: 8px; line-height: 1.5; }
+  .word-app [role=group]:has([aria-pressed=true]) > p:last-child { color: var(--accent); }
+  .word-app main label:has(select) { background: #f5f5f7; border-radius: 14px; padding: 6px 10px 6px 15px; }
+  .word-app main label select { background: white; height: 44px; border-color: var(--line); }
+  .word-app main button[type=submit] { height: 49px; font-weight: 600; border-radius: 25px; }
+  .word-app main button:disabled { color: #757580; background: #f3f3f6; border-color: transparent; }
+  .word-app main .bg-slate-500 { background: #eaf2ff; color: #0059b6; }
+  .word-app main .bg-emerald-600 { background: #147849; }
+  .word-app dialog::backdrop { background: #14142050; backdrop-filter: blur(5px); }
+  @media (hover: hover) {
+    .word-app button:enabled:hover { filter: brightness(.95); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .word-app button { transition: transform .15s, box-shadow .18s; }
+    .word-app button:enabled:active { transform: scale(.98); }
+  }
+  @media (max-width: 360px) {
+    .word-app header h1 svg { display: none; }
+    .word-app button[aria-pressed] { font-size: 11px; }
+  }
+}

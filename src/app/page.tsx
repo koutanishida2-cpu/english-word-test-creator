@@ -63,12 +63,16 @@ export default function Home() {
 
   return (
     <>
-    <div className="no-print min-h-screen bg-slate-50 font-sans text-slate-800 flex flex-col">
+    <div className="word-app no-print min-h-screen bg-slate-50 font-sans text-slate-800 flex flex-col">
       {/* ヘッダー (印刷時は非表示) */}
       <header className="bg-white border-b border-slate-200 py-4 px-3 sm:px-6 no-print shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-5xl mx-auto flex items-center justify-between">
           <h1 className="text-sm sm:text-xl font-bold text-slate-800 flex items-center gap-2">
-            <span className="p-2 bg-indigo-50 text-indigo-600 rounded-lg text-lg">✍️</span>
+            <svg aria-hidden="true" viewBox="0 0 36 36" className="size-9 shrink-0">
+              <rect width="36" height="36" rx="10" fill="#076bd7" />
+              <path d="M8 10h5q3 0 5 2 2-2 5-2h5v15h-5q-3 0-5 2-2-2-5-2H8zM18 12v15M11 15h4m-4 4h4m6-4h4m-4 4h4"
+                stroke="white" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             英単語プリント作成アプリ
           </h1>
           <div className="flex items-center gap-3">
@@ -81,7 +85,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-xl p-4 md:p-6 lg:p-8">
+      <main className="mx-auto w-full max-w-[610px] p-4 md:p-6 lg:py-10">
         {isMounted && <TestCreator key={wordBooks[0]?.id ?? 'empty'} wordBooks={wordBooks}
           currentTest={currentTest} onTestCreated={setCurrentTest} />}
       </main>
