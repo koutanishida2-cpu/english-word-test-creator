@@ -18,5 +18,5 @@ export type TestState = {
   wordBookId: string;
   startNo: number;
   endNo: number;
-  selectedWords: Word[]; // シャッフル・抽出された50問の単語
+  selectedWords: Word[]; // シャッフル・抽出された問題の単語
 };

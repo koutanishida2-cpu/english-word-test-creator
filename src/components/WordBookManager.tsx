@@ -77,6 +77,7 @@ export const WordBookManager: React.FC<WordBookManagerProps> = ({
     const files = e.target.files;
     if (files && files.length > 0) {
       processCSVFile(files[0]);
+      e.target.value = "";
     }
   };
 
@@ -242,7 +243,7 @@ export const WordBookManager: React.FC<WordBookManagerProps> = ({
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
-          単語データを追加
+          登録して使用
         </button>
       </form>
 
