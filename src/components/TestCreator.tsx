@@ -279,8 +279,11 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
                   : 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
               }`}
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18" />
+              <svg aria-hidden="true" className="h-5 w-5 shrink-0" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" strokeWidth={2}
+                strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3" />
+                <path d="M3 18h2c2 0 3.7-1.8 5.2-3.8M13.8 9.8C15.3 7.8 17 6 19 6h2m-3-3 3 3-3 3" />
               </svg>
               シャッフル
             </button>
