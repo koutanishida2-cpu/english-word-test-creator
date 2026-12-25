@@ -25,93 +25,51 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-@media print {
-  /* 1. ページ全体のリセット */
-  html, body {
-    background: #ffffff !important;
-    color: #000000 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 210mm !important;
-    height: auto !important;
-  }
-
-  /* 2. 印刷不要な要素を完全に非表示 */
-  .no-print {
-    display: none !important;
-  }
-
-  /* 3. 印刷用の親ラッパーの完全リセット */
-  /* body直下のdiv, main, grid, カラムラッパー, スクロールラッパー */
-  body, 
-  body > div, 
-  main, 
-  main > div,
-  .print\:col-span-12,
-  .print\:p-0 {
-    display: block !important;
-    width: 210mm !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    position: static !important;
-    height: auto !important;
-  }
-
-  /* 4. コンテナのリセット */
-  .print-container {
-    display: block !important;
-    width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-    background: transparent !important;
-  }
-
-  /* 5. A4サイズ用の余白設定 */
-  @page {
-    size: A4 portrait;
-    margin: 0; /* ブラウザ側の余白を0にして、CSSで完璧に余白を管理する */
-  }
-
-  /* 6. 各印刷ページの定義 */
-  .print-page {
-    width: 210mm !important;
-    height: 276mm !important; /* SafariやChromeの強制プリンタ余白（約20mm）を考慮し、297mmから276mmに縮小して改ページ崩れを防ぐ */
-    max-height: 276mm !important;
-    min-height: 276mm !important;
-    padding: 10mm !important; /* 内側の余白を10mmにする */
-    margin: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-    page-break-after: always !important;
-    break-after: page !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    box-sizing: border-box !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    position: relative !important;
-    overflow: hidden;
-  }
-
-  /* 最終ページの後は強制改ページを行わない */
-  .print-page:last-child {
-    page-break-after: avoid !important;
-    break-after: avoid !important;
-  }
-
-  .answer {
-    color: red !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+@keyframes confirmed {
+  from { background-color: #a7f3d0; }
+  to { background-color: #ecfdf5; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .shuffle-notice { animation: confirmed 0.65s ease-out; }
+}
+.print-container { max-width: 100%; overflow: auto; }
+.print-page {
+  box-sizing: content-box;
+  width: 190mm;
+  min-height: 277mm;
+  padding: 10mm;
+  margin: 0 auto 6mm;
+  background: white;
+  color: black;
+  font: 10pt/1.15 Arial, "Noto Sans CJK JP", sans-serif;
+  overflow-wrap: anywhere;
+}
+.print-page h2 { text-align: center; font-weight: bold; font-size: 14pt; }
+.sheet-meta { display: flex; justify-content: space-between; margin: 2mm 0; font-size: 9pt; }
+.print-page table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.print-page tr { break-inside: avoid; }
+.print-page th, .print-page td { border: 0.2mm solid #444; padding: 0.35mm 1mm; }
+.print-page th { background: #eef1f5; height: 6mm; }
+.print-page td:nth-child(3n+1) { text-align: center; }
+.questions :is(td, th):nth-child(4) { border-left-width: 0.6mm; }
+.answer { color: #bd1725; print-color-adjust: exact; }
 
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  .no-print { display: none !important; }
+  body, body > div, main, main > div, .print\:col-span-12, .print\:p-0, .print-container, .print-page {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .print-page + .print-page { break-before: page; }
+}

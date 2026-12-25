@@ -26,163 +26,99 @@ export const PrintPreview: React.FC<PrintPreviewProps> = ({
 
   const { selectedWords, startNo, endNo } = currentTest;
 
-  // 50問を25問ずつの2列に分割
-  const leftColumnWords = selectedWords.slice(0, 25);
-  const rightColumnWords = selectedWords.slice(25, 50);
+  const total = selectedWords.length;
+  const title = wordBook.title + ' 英単語テスト';
+  const range = `範囲：${startNo}〜${endNo}　全${total}問`;
+  const groups = Array.from({ length: Math.ceil(total / 50) }, (_, i) => {
+    const start = i * 50;
+    const words = selectedWords.slice(start, start + 50);
+    const part = total > 50 ? `（${start + 1}〜${start + words.length}問目）` : '';
+    return { words, part };
+  });
 
   return (
-    <div className="space-y-8 print-container max-w-full overflow-x-auto p-4 md:p-0">
-      {/* 1枚目: 問題プリント */}
-      <div className="print-page bg-white w-[210mm] h-[297mm] p-[10mm] shadow-lg border border-slate-200 mx-auto box-sizing-border-box flex flex-col justify-between select-none">
-        <div>
-          {/* ヘッダー情報 - 高さを節約するためにコンパクトに調整 */}
-          <div className="mb-2">
-            <h1 className="text-xl font-bold text-center text-black tracking-wide mb-1">
-              {wordBook.title} 英単語テスト
-            </h1>
-            <div className="flex justify-between items-center text-xs text-black border-b border-black pb-1">
-              <div>
-                <span>範囲：{startNo}〜{endNo}</span>
-                <span className="mx-3">|</span>
-                <span>問題数：50問</span>
-              </div>
-              <div className="flex gap-4">
-                <span>日付：＿＿月＿＿日</span>
-                <span>得点：＿＿ / 50 点</span>
-              </div>
+    <div className="print-container">
+      {groups.map(({ words, part }) => {
+        const rows = words.length / 2;
+        return (
+          <section key={part} className="print-page">
+            <h2>{title}{part}</h2>
+            <div className="sheet-meta">
+              <span>{range}</span><span>日付：＿＿月＿＿日　 得点：＿＿ / {total} 点</span>
             </div>
-          </div>
-
-          {/* 問題レイアウト（2列） */}
-          <div className="grid grid-cols-2 gap-[6mm]">
-            {/* 左列 */}
-            <div>
-              <table className="w-full border-collapse border border-black text-xs text-black table-fixed">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-black">
-                    <th className="border-r border-black p-1.5 text-center font-bold w-[16%]">単語番号</th>
-                    <th className="border-r border-black p-1.5 text-left font-bold w-[42%]">英単語</th>
-                    <th className="p-1.5 text-left font-bold w-[42%]">日本語訳</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {leftColumnWords.map((word) => (
-                    <tr key={word.number} className="border-b border-black h-[9.5mm]">
-                      <td className="border-r border-black p-1 text-center font-mono font-medium truncate">{word.number}</td>
-                      <td className="border-r border-black p-1 font-medium font-sans break-words whitespace-normal leading-tight">{word.english}</td>
-                      <td className="p-1"></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* 右列 */}
-            <div>
-              <table className="w-full border-collapse border border-black text-xs text-black table-fixed">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-black">
-                    <th className="border-r border-black p-1.5 text-center font-bold w-[16%]">単語番号</th>
-                    <th className="border-r border-black p-1.5 text-left font-bold w-[42%]">英単語</th>
-                    <th className="p-1.5 text-left font-bold w-[42%]">日本語訳</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rightColumnWords.map((word) => (
-                    <tr key={word.number} className="border-b border-black h-[9.5mm]">
-                      <td className="border-r border-black p-1 text-center font-mono font-medium truncate">{word.number}</td>
-                      <td className="border-r border-black p-1 font-medium font-sans break-words whitespace-normal leading-tight">{word.english}</td>
-                      <td className="p-1"></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2枚目: 解答プリント（前半） */}
-      <div className="print-page bg-white w-[210mm] h-[297mm] p-[10mm] shadow-lg border border-slate-200 mx-auto box-sizing-border-box flex flex-col justify-between select-none">
-        <div>
-          {/* ヘッダー情報 - 高さを節約するためにコンパクトに調整 */}
-          <div className="mb-2">
-            <h1 className="text-xl font-bold text-center text-black tracking-wide mb-1">
-              【解答・前半】{wordBook.title} 英単語テスト
-            </h1>
-            <div className="flex justify-between items-center text-xs text-black border-b border-black pb-1">
-              <div>
-                <span>範囲：{startNo}〜{endNo}</span>
-                <span className="mx-3">|</span>
-                <span>問題数：50問 (1〜25問目)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 解答レイアウト（1列） */}
-          <div className="w-full">
-            <table className="w-full border-collapse border border-black text-[11px] text-black table-fixed">
-              <thead>
-                <tr className="bg-slate-50 border-b border-black">
-                  <th className="border-r border-black p-1 text-center font-bold w-[12%]">単語番号</th>
-                  <th className="border-r border-black p-1 text-left font-bold w-[38%]">英単語</th>
-                  <th className="p-1 text-left font-bold w-[50%]">答え</th>
-                </tr>
-              </thead>
+            <table className="questions">
+              <thead><tr>
+                {[0, 1].map(side => (
+                  <React.Fragment key={side}>
+                    <th style={{ width: '7%' }}>番号</th>
+                    <th style={{ width: '21%' }}>英単語</th>
+                    <th style={{ width: '22%' }}>日本語訳</th>
+                  </React.Fragment>
+                ))}
+              </tr></thead>
               <tbody>
-                {leftColumnWords.map((word) => (
-                  <tr key={word.number} className="border-b border-black h-[8.2mm]">
-                    <td className="border-r border-black p-1 text-center font-mono font-medium truncate">{word.number}</td>
-                    <td className="border-r border-black p-1 font-medium font-sans break-words whitespace-normal leading-tight">{word.english}</td>
-                    <td className="p-1 answer text-red-600 font-semibold break-words whitespace-normal leading-tight">{word.japanese}</td>
+                {words.slice(0, rows).map((word, i) => (
+                  <tr key={i} style={{ height: Math.min(15, 248 / rows) + 'mm' }}>
+                    {[word, words[i + rows]].map((item, side) => (
+                      <React.Fragment key={side}>
+                        <td>{item.number}</td><td>{item.english}</td><td />
+                      </React.Fragment>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </div>
-
-      {/* 3枚目: 解答プリント（後半） */}
-      <div className="print-page bg-white w-[210mm] h-[297mm] p-[10mm] shadow-lg border border-slate-200 mx-auto box-sizing-border-box flex flex-col justify-between select-none">
-        <div>
-          {/* ヘッダー情報 - 高さを節約するためにコンパクトに調整 */}
-          <div className="mb-2">
-            <h1 className="text-xl font-bold text-center text-black tracking-wide mb-1">
-              【解答・後半】{wordBook.title} 英単語テスト
-            </h1>
-            <div className="flex justify-between items-center text-xs text-black border-b border-black pb-1">
-              <div>
-                <span>範囲：{startNo}〜{endNo}</span>
-                <span className="mx-3">|</span>
-                <span>問題数：50問 (26〜50問目)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 解答レイアウト（1列） */}
-          <div className="w-full">
-            <table className="w-full border-collapse border border-black text-[11px] text-black table-fixed">
-              <thead>
-                <tr className="bg-slate-50 border-b border-black">
-                  <th className="border-r border-black p-1 text-center font-bold w-[12%]">単語番号</th>
-                  <th className="border-r border-black p-1 text-left font-bold w-[38%]">英単語</th>
-                  <th className="p-1 text-left font-bold w-[50%]">答え</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rightColumnWords.map((word) => (
-                  <tr key={word.number} className="border-b border-black h-[8.2mm]">
-                    <td className="border-r border-black p-1 text-center font-mono font-medium truncate">{word.number}</td>
-                    <td className="border-r border-black p-1 font-medium font-sans break-words whitespace-normal leading-tight">{word.english}</td>
-                    <td className="p-1 answer text-red-600 font-semibold break-words whitespace-normal leading-tight">{word.japanese}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+          </section>
+        );
+      })}
+      {groups.map(({ words, part }) => (
+        <AnswerSheet key={part} title={title + part} range={range} words={words} />
+      ))}
     </div>
   );
 };
+
+function AnswerSheet({ title, range, words }: {
+  title: string;
+  range: string;
+  words: WordBook['words'];
+}) {
+  const content = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const node = content.current!;
+    const fit = () => {
+      const limit = node.clientWidth * 273 / 190;
+      for (const size of [10, 9.5, 9, 8.5, 8]) {
+        node.style.fontSize = size + 'pt';
+        if (node.offsetHeight <= limit) break;
+      }
+    };
+    fit();
+    document.fonts.addEventListener('loadingdone', fit);
+    return () => document.fonts.removeEventListener('loadingdone', fit);
+  }, [title, range, words]);
+
+  return (
+    <section className="print-page">
+      <div ref={content}>
+        <h2>【解答】{title}</h2>
+        <div className="sheet-meta">{range}</div>
+        <table className="answers">
+          <thead><tr>
+            <th style={{ width: '8%' }}>番号</th>
+            <th style={{ width: '24%' }}>英単語</th>
+            <th>日本語訳</th>
+          </tr></thead>
+          <tbody>
+            {words.map((word, i) => (
+              <tr key={i}>
+                <td>{word.number}</td><td>{word.english}</td>
+                <td className="answer">{word.japanese}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}

@@ -17,6 +17,15 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
   const [endNoStr, setEndNoStr] = useState('');
   const [error, setError] = useState('');
 
+  const [count, setCount] = useState(50);
+  const [shuffles, setShuffles] = useState(0);
+
+  const resetPreview = () => {
+    onTestCreated(null);
+    setShuffles(0);
+    setError('');
+  };
+
   // 単語帳が削除されて選択中のものがなくなったらリセット
   useEffect(() => {
     if (selectedBookId && !wordBooks.some((b) => b.id === selectedBookId)) {
@@ -78,13 +87,13 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
 
     const filtered = getFilteredWords(selectedBookId, startNo, endNo);
 
-    if (filtered.length < 50) {
-      setError('指定範囲内の単語数が50語未満です。50問作成するには、50語以上の範囲を指定してください。');
+    if (filtered.length < count) {
+      setError(`指定範囲には${filtered.length}語あります。${count}問作成するには範囲を広げてください。`);
       return;
     }
 
-    // ランダムに50問を抽出
-    const selectedWords = shuffleArray(filtered).slice(0, 50);
+    setShuffles(0);
+    const selectedWords = shuffleArray(filtered).slice(0, count);
 
     onTestCreated({
       wordBookId: selectedBookId,
@@ -104,13 +113,14 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
       currentTest.endNo
     );
 
-    if (filtered.length < 50) {
-      setError('指定範囲内の単語数が50語未満です。50問作成するには、50語以上の範囲を指定してください。');
+    if (filtered.length < count) {
+      setError(`指定範囲には${filtered.length}語あります。${count}問作成するには範囲を広げてください。`);
       return;
     }
 
-    const selectedWords = shuffleArray(filtered).slice(0, 50);
+    const selectedWords = shuffleArray(filtered).slice(0, count);
 
+    setShuffles(n => n + 1);
     onTestCreated({
       ...currentTest,
       selectedWords,
@@ -149,7 +159,7 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
             value={selectedBookId}
             onChange={(e) => {
               setSelectedBookId(e.target.value);
-              setError('');
+              resetPreview();
             }}
           >
             <option value="">単語データを選択してください</option>
@@ -176,7 +186,7 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
               value={startNoStr}
               onChange={(e) => {
                 setStartNoStr(e.target.value);
-                setError('');
+                resetPreview();
               }}
             />
           </div>
@@ -193,19 +203,21 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
               value={endNoStr}
               onChange={(e) => {
                 setEndNoStr(e.target.value);
-                setError('');
+                resetPreview();
               }}
             />
           </div>
         </div>
 
-        {/* 問題数表示 */}
-        <div className="flex justify-between items-center bg-slate-50 p-3 rounded-lg border border-slate-200">
-          <span className="text-sm font-medium text-slate-600">作成問題数</span>
-          <span className="text-sm font-bold text-slate-800 bg-slate-200 px-3 py-1 rounded-md">
-            50問固定
-          </span>
-        </div>
+        <label className="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-sm">
+          作成問題数
+          <select className="rounded border border-slate-300 bg-white px-3 py-2"
+            value={count} onChange={e => { setCount(Number(e.target.value)); resetPreview(); }}>
+            {Array.from({ length: 10 }, (_, i) => (i + 1) * 10).map(n =>
+              <option key={n} value={n}>{n}問</option>
+            )}
+          </select>
+        </label>
 
         {/* アクションボタン */}
         <div className="space-y-2 pt-2">
@@ -252,6 +264,13 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
               印刷する
             </button>
           </div>
+          <div role="status" aria-live="polite" className="text-center text-sm font-medium text-emerald-700">
+            {currentTest && shuffles > 0 && (
+              <p key={shuffles} className="shuffle-notice rounded-lg bg-emerald-50 p-2">
+                ✓ シャッフル完了（{shuffles}回目）・{count}問を再抽選しました
+              </p>
+            )}
+          </div>
         </div>
       </form>
 
@@ -259,7 +278,7 @@ export const TestCreator: React.FC<TestCreatorProps> = ({
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>A4縦 / 問題1枚 + 解答1枚をまとめて印刷</span>
+        <span>A4縦・50問ごとに問題と解答を印刷（長い訳は自動改ページ）</span>
       </div>
     </div>
   );
