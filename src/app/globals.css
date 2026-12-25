@@ -71,6 +71,9 @@ body {
     border: none !important;
     box-shadow: none !important;
   }
+  /* Keep the entire outer rule inside the printable area after rounding. */
+  .print-page { box-sizing: border-box; padding-inline: 5mm !important; }
+  .print-page table { border: .55mm solid #444; }
   .print-page:not(:last-child) {
     page-break-after: always;
     break-after: page;
