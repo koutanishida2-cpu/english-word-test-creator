@@ -95,21 +95,3 @@ body {
 @media screen {
   .paper-only { position: fixed; inset: 0 auto auto 0; width: 210mm; height: 0; overflow: hidden; visibility: hidden; }
 }
-.test-form {
-  background: white;
-  border: 1px solid #e1e6ef;
-  border-radius: 20px;
-  padding: clamp(16px, 4vw, 32px);
-  box-shadow: 0 8px 28px #20355d09;
-  font-size: 14px;
-}
-.test-form label { display: block; font-weight: 600; min-width: 0; }
-.test-form hr { margin: 22px 0; border-color: #e6eaf1; }
-.test-form :is(input,select,button) { border: 1px solid #ced7e6; border-radius: 10px; min-height: 46px; }
-.test-form :is(input,select) { display: block; width: 100%; margin-top: 7px; padding: 9px 12px; font: 16px/1.5 system-ui; }
-.test-form button { font-weight: 600; cursor: pointer; }
-.test-form button:hover { background: #edf3ff; }
-.test-form :is(button[type=submit],button[aria-pressed=true]) { background: #3059d4; color: white; border-color: #3059d4; }
-.test-form button:disabled { background: #f3f5f9; color: #66758b; border-color: #e6eaf2; cursor: default; }
-.test-form :focus-visible { outline: 3px solid #a2bbff; }
-@media (max-width: 420px) { .test-form button[aria-pressed] { font-size: 12px; } }
