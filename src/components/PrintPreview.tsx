@@ -58,7 +58,10 @@ export const PrintPreview: React.FC<PrintPreviewProps> = ({
               </tr></thead>
               <tbody>
                 {words.slice(0, rows).map((word, i) => (
-                  <tr key={i} style={{ height: Math.min(15, 248 / rows) + 'mm' }}>
+                  <tr key={i} style={{
+                    '--row-height': Math.min(15, 242 / rows) + 'mm',
+                    '--relative-height': Math.min(7.9, 127 / rows) + 'cqw',
+                  } as React.CSSProperties}>
                     {[word, words[i + rows]].map((item, side) => (
                       <React.Fragment key={side}>
                         <td>{item.number}</td><td>{item.english}</td><td />

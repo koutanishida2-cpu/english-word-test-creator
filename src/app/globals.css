@@ -73,3 +73,20 @@ body {
   }
   .print-page + .print-page { break-before: page; }
 }
+
+/* Safari can reserve additional margins for print headers and footers.
+   Scale row heights and typography with the actual printable width. */
+@media print {
+  .print-page {
+    container-type: inline-size;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .print-page h2 { font-size: min(14pt, 2.55cqw); }
+  .sheet-meta { font-size: min(9pt, 1.65cqw); margin: min(2mm, 1cqw) 0; }
+  .print-page th, .print-page td { padding: min(.3mm, .15cqw) min(1mm, .5cqw); }
+  .print-page th { height: min(6mm, 3cqw); }
+  .questions { font-size: min(10pt, 1.84cqw); }
+  .answers { font-size: min(1em, 1.78cqw); }
+}
+.questions tbody tr { height: min(var(--row-height), var(--relative-height)); }
